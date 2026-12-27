@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign out — Cyro</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/auth.css">
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/analytics.js" async></script>
+</head>
+<body>
+
+<header class="auth-top">
+  <a class="brand" href="index.html"><span class="brand-dot"></span>Cyro</a>
+  <a class="back" href="index.html">← Back to home</a>
+</header>
+
+<main>
+  <!-- Step 1: confirm -->
+  <section class="card" id="confirm" hidden aria-labelledby="confirm-title">
+    <div class="orb" aria-hidden="true"></div>
+    <h1 id="confirm-title">Sign out of Cyro?</h1>
+    <p class="lede">Your capsules stay sealed. Cy keeps holding them while you're away.</p>
+    <div class="account">
+      <div class="avatar" id="avatar"></div>
+      <div>
+        <div class="account-name" id="account-name"></div>
+        <div class="account-email" id="account-email"></div>
+      </div>
+    </div>
+    <button class="btn btn-primary" type="button" id="signout-btn">Sign out</button>
+    <a class="btn btn-ghost" href="cyro-app.html">Stay signed in</a>
+  </section>
+
+  <!-- Step 2: done -->
+  <section class="card" id="done" hidden aria-labelledby="done-title" aria-live="polite">
+    <div class="orb sleep" aria-hidden="true"></div>
+    <h1 id="done-title">You're signed out.</h1>
+    <p class="lede" id="done-lede">See you on the other side of the wait.</p>
+    <a class="btn btn-primary" href="signin.html?mode=signin">Sign in again</a>
+    <a class="btn btn-ghost" href="index.html">Back to home</a>
+    <p class="note">Signing out doesn't open, change or delete any capsule.</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var user = CyroAuth.currentUser();
+
+  function showDone(name) {
+    $('confirm').hidden = true;
+    $('done').hidden = false;
+    if (name) $('done-lede').textContent = 'See you on the other side of the wait, ' + name.split(' ')[0] + '.';
+    $('done').querySelector('.btn-primary').focus();
+  }
+
+  if (!user) { showDone(); return; }
+
+  $('avatar').textContent = CyroAuth.initials(user);
+  $('account-name').textContent = user.name;
+  $('account-email').textContent = user.email;
+  $('confirm').hidden = false;
+  $('signout-btn').focus();
+
+  $('signout-btn').addEventListener('click', function () {
+    CyroAuth.signOut();
+    showDone(user.name);
+  });
+
+  // Signed out in another tab meanwhile
+  CyroAuth.onSessionChange(function (id) { if (!id) showDone(user.name); });
+})();
+</script>
+</body>
+</html>

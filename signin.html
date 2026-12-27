@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in — Cyro</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/auth.css">
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/analytics.js" async></script>
+</head>
+<body>
+
+<header class="auth-top">
+  <a class="brand" href="index.html"><span class="brand-dot"></span>Cyro</a>
+  <a class="back" href="index.html">← Back to home</a>
+</header>
+
+<main>
+  <!-- Already signed in -->
+  <section class="card" id="already" hidden aria-labelledby="already-title">
+    <div class="orb" aria-hidden="true"></div>
+    <h1 id="already-title">You're already signed in</h1>
+    <p class="lede">Cy is holding your capsules.</p>
+    <div class="account">
+      <div class="avatar" id="already-avatar"></div>
+      <div>
+        <div class="account-name" id="already-name"></div>
+        <div class="account-email" id="already-email"></div>
+      </div>
+    </div>
+    <a class="btn btn-primary" id="continue-link" href="cyro-app.html">Continue to Cyro</a>
+    <button class="btn btn-ghost" type="button" id="switch-account">Use a different account</button>
+  </section>
+
+  <!-- Sign in / create account -->
+  <section class="card" id="auth" hidden aria-labelledby="auth-title">
+    <div class="orb" aria-hidden="true"></div>
+    <h1 id="auth-title">Welcome back</h1>
+    <p class="lede" id="auth-lede">Sign in to see the capsules Cy is holding for you.</p>
+
+    <div class="tabs" role="tablist" aria-label="Choose how to continue">
+      <button class="tab" type="button" role="tab" id="tab-signin" aria-selected="true" aria-controls="auth-form">Sign in</button>
+      <button class="tab" type="button" role="tab" id="tab-signup" aria-selected="false" aria-controls="auth-form">Create account</button>
+    </div>
+
+    <form id="auth-form" novalidate>
+      <div class="form-err" id="form-err" role="alert"></div>
+
+      <div class="field" id="field-name" hidden>
+        <label for="name">Your name</label>
+        <input type="text" id="name" name="name" autocomplete="name" maxlength="60" placeholder="e.g. Maya">
+        <div class="err" id="err-name"></div>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required>
+        <div class="err" id="err-email"></div>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <input type="password" id="password" name="password" autocomplete="current-password" required>
+          <button class="reveal" type="button" id="reveal" aria-controls="password" aria-pressed="false">Show</button>
+        </div>
+        <div class="hint" id="pw-hint" hidden>At least 8 characters.</div>
+        <div class="err" id="err-password"></div>
+      </div>
+
+      <div class="row">
+        <label class="check"><input type="checkbox" id="remember" checked> Keep me signed in</label>
+      </div>
+
+      <button class="btn btn-primary" type="submit" id="submit">Sign in</button>
+    </form>
+
+    <p class="switch" id="switch"></p>
+
+    <p class="note">Your account and capsules are kept in this browser, on this device. Use the same browser to come back to them.</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var params = new URLSearchParams(location.search);
+  var next = CyroAuth.safeNext(params.get('next'));
+  var mode = params.get('mode') === 'signup' || (params.get('mode') !== 'signin' && !CyroAuth.hasAccounts()) ? 'signup' : 'signin';
+  var busy = false;
+
+  var COPY = {
+    signin: {
+      title: 'Welcome back',
+      lede: 'Sign in to see the capsules Cy is holding for you.',
+      submit: 'Sign in', busy: 'Signing in…',
+      switchText: 'New to Cyro? ', switchBtn: 'Create an account',
+      autocomplete: 'current-password'
+    },
+    signup: {
+      title: 'Create your account',
+      lede: 'One account keeps every capsule you seal in one place.',
+      submit: 'Create account', busy: 'Creating your account…',
+      switchText: 'Already have an account? ', switchBtn: 'Sign in',
+      autocomplete: 'new-password'
+    }
+  };
+
+  // ── already signed in? ──
+  var user = CyroAuth.currentUser();
+  if (user) {
+    $('already-avatar').textContent = CyroAuth.initials(user);
+    $('already-name').textContent = user.name;
+    $('already-email').textContent = user.email;
+    $('continue-link').href = next;
+    $('already').hidden = false;
+  } else {
+    showForm();
+  }
+  $('switch-account').addEventListener('click', function () {
+    CyroAuth.signOut();
+    $('already').hidden = true;
+    mode = 'signin';
+    showForm();
+  });
+
+  function showForm() {
+    $('auth').hidden = false;
+    setMode(mode);
+    var first = mode === 'signup' ? $('name') : $('email');
+    first.focus();
+  }
+
+  function setMode(m) {
+    mode = m;
+    var c = COPY[m];
+    $('auth-title').textContent = c.title;
+    $('auth-lede').textContent = c.lede;
+    $('submit').textContent = c.submit;
+    $('tab-signin').setAttribute('aria-selected', String(m === 'signin'));
+    $('tab-signup').setAttribute('aria-selected', String(m === 'signup'));
+    $('field-name').hidden = m !== 'signup';
+    $('pw-hint').hidden = m !== 'signup';
+    $('password').setAttribute('autocomplete', c.autocomplete);
+    document.title = (m === 'signup' ? 'Create account' : 'Sign in') + ' — Cyro';
+
+    var sw = $('switch');
+    sw.textContent = c.switchText;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = c.switchBtn;
+    b.addEventListener('click', function () { setMode(m === 'signin' ? 'signup' : 'signin'); });
+    sw.appendChild(b);
+
+    clearErrors();
+    var url = new URL(location.href);
+    url.searchParams.set('mode', m);
+    history.replaceState(null, '', url);
+  }
+
+  $('tab-signin').addEventListener('click', function () { setMode('signin'); $('email').focus(); });
+  $('tab-signup').addEventListener('click', function () { setMode('signup'); $('name').focus(); });
+
+  $('reveal').addEventListener('click', function () {
+    var pw = $('password');
+    var show = pw.type === 'password';
+    pw.type = show ? 'text' : 'password';
+    this.textContent = show ? 'Hide' : 'Show';
+    this.setAttribute('aria-pressed', String(show));
+    pw.focus();
+  });
+
+  function clearErrors() {
+    $('form-err').textContent = '';
+    ['name', 'email', 'password'].forEach(function (f) {
+      $('err-' + f).textContent = '';
+      $(f).removeAttribute('aria-invalid');
+      $(f).removeAttribute('aria-describedby');
+    });
+  }
+  function showError(e) {
+    var f = e && e.field;
+    if (f && $('err-' + f)) {
+      $('err-' + f).textContent = e.message;
+      $(f).setAttribute('aria-invalid', 'true');
+      $(f).setAttribute('aria-describedby', 'err-' + f);
+      $(f).focus();
+    } else {
+      $('form-err').textContent = (e && e.message) || 'Something went wrong. Please try again.';
+    }
+  }
+  ['name', 'email', 'password'].forEach(function (f) {
+    $(f).addEventListener('input', function () {
+      if ($(f).getAttribute('aria-invalid')) { $('err-' + f).textContent = ''; $(f).removeAttribute('aria-invalid'); }
+    });
+  });
+
+  $('auth-form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (busy) return;
+    clearErrors();
+    var data = {
+      name: $('name').value,
+      email: $('email').value,
+      password: $('password').value,
+      remember: $('remember').checked
+    };
+    busy = true;
+    var btn = $('submit');
+    btn.disabled = true;
+    btn.textContent = COPY[mode].busy;
+    (mode === 'signup' ? CyroAuth.signUp(data) : CyroAuth.signIn(data))
+      .then(function () { location.replace(next); })
+      .catch(function (e) {
+        busy = false;
+        btn.disabled = false;
+        btn.textContent = COPY[mode].submit;
+        if (e && e.code === 'invalid') $('password').value = '';
+        showError(e);
+      });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+/* Cyro — test checkout dialog (used on pricing.html and in the app) */
+.co-backdrop{
+  position:fixed;inset:0;z-index:1000;background:rgba(8,15,24,0.6);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;padding:16px;
+  animation:coFade .18s ease;
+}
+@keyframes coFade{from{opacity:0}to{opacity:1}}
+.co-dialog{
+  position:relative;width:100%;max-width:400px;max-height:calc(100vh - 32px);overflow:auto;
+  background:#fff;color:#101D2B;border-radius:20px;padding:0 24px 22px;
+  font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  box-shadow:0 30px 80px rgba(0,0,0,0.35);animation:coRise .22s ease;
+}
+@keyframes coRise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.co-test{
+  margin:0 -24px 18px;padding:7px 12px;border-radius:20px 20px 0 0;
+  background:#FFF3D6;color:#7a5500;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;
+}
+.co-x{position:absolute;top:36px;right:14px;width:30px;height:30px;border-radius:50%;border:none;background:#EEF3F7;color:#5B6F80;cursor:pointer;font-size:12px;}
+.co-brand{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#5B6F80;margin-bottom:8px;}
+.co-dot{width:7px;height:7px;border-radius:50%;background:#2F6A8F;}
+.co-head h2{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:1.3rem;margin-bottom:4px;padding-right:30px;}
+.co-price{font-size:1.6rem;font-weight:700;letter-spacing:-0.01em;}
+.co-sub{font-size:12px;color:#5B6F80;line-height:1.5;margin-top:6px;}
+.co-form{margin-top:18px;display:flex;flex-direction:column;gap:12px;}
+.co-form label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:#5B6F80;}
+.co-form input{
+  border:1.5px solid #DDE8EF;border-radius:10px;padding:11px 12px;font:inherit;font-size:15px;color:#101D2B;outline:none;
+  font-variant-numeric:tabular-nums;
+}
+.co-form input[readonly]{background:#F4F8FB;color:#5B6F80;}
+.co-form input:focus{border-color:#2F6A8F;box-shadow:0 0 0 3px rgba(47,106,143,0.12);}
+.co-row{display:flex;gap:10px;}
+.co-row label{flex:1;min-width:0;}
+.co-form input{width:100%;min-width:0;}
+.co-err{font-size:13px;color:#c0392b;min-height:0;}
+.co-err:empty{display:none;}
+.co-pay{
+  width:100%;border:none;border-radius:100px;padding:14px;margin-top:4px;
+  background:#101D2B;color:#F4F8FB;font:inherit;font-size:15px;font-weight:600;cursor:pointer;
+}
+.co-pay:hover{background:#2F6A8F;}
+.co-pay[disabled]{opacity:.65;cursor:progress;}
+.co-pay:focus-visible,.co-x:focus-visible,.co-form input:focus-visible{outline:2px solid #2F6A8F;outline-offset:2px;}
+.co-help{font-size:11px;color:#5B6F80;line-height:1.5;text-align:center;}
+.co-done{text-align:center;padding:16px 0 4px;}
+.co-done[hidden],.co-form[hidden]{display:none;}
+.co-check{
+  width:56px;height:56px;border-radius:50%;margin:0 auto 12px;background:#2F6A8F;color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;
+}
+.co-done h3{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:1.3rem;margin-bottom:6px;}
+.co-done-sub{font-size:13px;color:#5B6F80;line-height:1.5;margin-bottom:16px;}

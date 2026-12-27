@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing — Cyro</title>
+<meta name="description" content="Start free. Cyro Plus is $2.99 a month or $24.99 a year, or pay $4.99 once for a single capsule. Sealed capsules always open, whether you keep paying or not.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/checkout.css">
+<link rel="stylesheet" href="assets/css/looks.css">
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/payments.js"></script>
+<script src="assets/js/looks.js"></script>
+<script src="assets/js/analytics.js" async></script>
+</head>
+<body class="has-test-banner">
+
+<nav>
+  <a class="nav-brand" href="index.html"><span class="nav-dot"></span>Cyro</a>
+  <div class="nav-links">
+    <a href="index.html#how">How it works</a>
+    <a href="pricing.html" aria-current="page">Pricing</a>
+    <a href="index.html#faq">FAQ</a>
+  </div>
+  <div class="nav-actions">
+    <div class="nav-auth" id="nav-auth"><a href="signin.html?next=pricing.html">Sign in</a></div>
+    <a class="nav-cta" href="cyro-app.html">Seal a capsule</a>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<header class="pricing-hero">
+  <p class="eyebrow">Pricing</p>
+  <h1>Start free. Seal more when it matters.</h1>
+  <p class="section-sub">Every capsule is time-locked on every plan. Pay for room to say more, not for the promise.</p>
+  <div class="billing-toggle" role="group" aria-label="Billing period">
+    <button type="button" id="bill-month" aria-pressed="false">Monthly</button>
+    <button type="button" id="bill-year" aria-pressed="true">Yearly <span class="save">−30%</span></button>
+  </div>
+</header>
+
+<section class="plans" aria-label="Plans">
+  <article class="plan">
+    <h2>Free</h2>
+    <p class="plan-desc">Everything you need for your first capsules.</p>
+    <div class="plan-price">$0</div>
+    <div class="plan-note">Forever</div>
+    <ul>
+      <li>Up to 3 capsules waiting at once</li>
+      <li>Text plus 1 photo per capsule</li>
+      <li>Time-locked: no one opens it early</li>
+      <li>Frost opening animation</li>
+    </ul>
+    <a class="btn-hero-ghost" href="cyro-app.html">Start free</a>
+  </article>
+
+  <article class="plan featured">
+    <span class="plan-tag">Most loved</span>
+    <h2>Cyro Plus</h2>
+    <p class="plan-desc">For people sealing a lot of life: families, couples, friend groups.</p>
+    <div class="plan-price" id="plus-price">$24.99<small>/year</small></div>
+    <div class="plan-note" id="plus-note">About $2.08 a month</div>
+    <ul>
+      <li>Unlimited capsules</li>
+      <li>Up to 6 photos and 3 voice notes per capsule</li>
+      <li>25% off opening animations and themes</li>
+      <li class="soon">Delivery to someone else by email <span class="pill">Soon</span></li>
+      <li class="soon">Cloud backup across devices <span class="pill">Soon</span></li>
+      <li class="soon">Video and group capsules <span class="pill">Soon</span></li>
+    </ul>
+    <button class="btn-hero" type="button" id="buy-plus">Get Plus</button>
+    <div class="plan-status" id="plus-status"></div>
+  </article>
+
+  <article class="plan">
+    <h2>Single capsule</h2>
+    <p class="plan-desc">One capsule that matters. No subscription.</p>
+    <div class="plan-price">$4.99</div>
+    <div class="plan-note">One payment</div>
+    <ul>
+      <li>Plus features for one capsule</li>
+      <li>Goes past the free 3-capsule limit</li>
+      <li>Up to 6 photos and 3 voice notes</li>
+      <li>A thoughtful gift: seal it for someone</li>
+    </ul>
+    <button class="btn-hero-ghost" type="button" id="buy-single">Buy one capsule</button>
+    <div class="plan-status" id="single-status"></div>
+  </article>
+</section>
+
+<section class="promise">
+  <div class="promise-box">
+    <div class="orb" aria-hidden="true"></div>
+    <div>
+      <h3>Stop paying? Your capsules still open.</h3>
+      <p>Whatever you sealed stays sealed and opens on its day, on any plan, whether you cancel tomorrow or in ten years. Ending Plus only changes what you can seal next. A promise that doesn't expire can't come with a renewal date.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="shop">
+  <div class="wrap">
+    <p class="eyebrow">Shop</p>
+    <h2 class="section-title">Make the opening moment theirs.</h2>
+    <p class="section-sub">Choose how a capsule opens when you seal it, and the recipient sees it on the day. Buy once, use on every capsule.</p>
+    <div class="shop-grid" id="shop-grid"></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">Questions</p>
+    <h2 class="section-title">About paying.</h2>
+    <div class="faq-list">
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">What happens to my capsules if I cancel Plus? <span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-a">Nothing. They stay time-locked and open on their dates. You can keep up to 3 capsules waiting on the free plan, and a single-capsule purchase covers any extra one.</div></div>
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Do animations and themes need Plus? <span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-a">No. Anyone can buy them, and they're yours to keep. Plus members pay 25% less.</div></div>
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Is this charging real money right now? <span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-a">No. Payments are in test mode while Cyro is in early access. Use the test card 4242 4242 4242 4242. Real cards are refused.</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="footer-brand"><span class="nav-dot"></span>Cyro</div>
+    <div class="footer-tagline">A promise that doesn't expire.</div>
+    <div class="footer-copy">© <span id="year">2026</span> Cyro · Bread Studios</div>
+  </div>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="cyro-app.html">Open the app</a>
+    <a href="signin.html" id="footer-auth">Sign in</a>
+  </div>
+</footer>
+
+<div class="test-banner" role="note">Test mode · use card 4242 4242 4242 4242</div>
+
+<script src="assets/js/site.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var P = CyroPay, C = P.CATALOG;
+  var yearly = true;
+
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.hidden = false;
+    clearTimeout(toast.t); toast.t = setTimeout(function () { t.hidden = true; }, 3500);
+  }
+  function buy(id) {
+    P.checkout(id).then(function (r) {
+      var k = C[r.product].kind;
+      toast(C[r.product].name + ' — done (test payment).' + (k === 'theme' ? ' It\'s now your app theme.' : k === 'animation' ? ' It\'s now your default opening.' : ''));
+      render();
+    }).catch(function (e) {
+      if (e && e.code === 'owned') toast(e.message);
+    });
+  }
+
+  function render() {
+    var plan = yearly ? 'plus_yearly' : 'plus_monthly';
+    $('bill-year').setAttribute('aria-pressed', String(yearly));
+    $('bill-month').setAttribute('aria-pressed', String(!yearly));
+    $('plus-price').innerHTML = '';
+    $('plus-price').append(P.format(C[plan].price));
+    var small = document.createElement('small'); small.textContent = '/' + C[plan].interval; $('plus-price').append(small);
+    $('plus-note').textContent = yearly ? 'About ' + P.format(Math.round(C.plus_yearly.price / 12)) + ' a month' : 'Cancel any time';
+
+    var plus = P.isPlus(), s = P.state();
+    $('buy-plus').textContent = plus ? 'Manage Plus in the app' : 'Get Plus';
+    $('plus-status').textContent = plus
+      ? 'You have Plus (' + (s.plus.interval === 'year' ? 'yearly' : 'monthly') + '), ' +
+        (s.plus.cancelAtPeriodEnd ? 'ends ' : 'renews ') + new Date(s.plus.currentPeriodEnd).toLocaleDateString()
+      : '';
+    $('single-status').textContent = P.credits() ? 'You have ' + P.credits() + ' capsule credit' + (P.credits() > 1 ? 's' : '') + ' ready' : '';
+
+    var grid = $('shop-grid'); grid.textContent = '';
+    var bundleUseful = !C.anim_bundle.grants.some(P.owns); // only a good deal if you own none of them
+    var looks = CyroLooks.ANIMS.filter(function (a) { return a.product; }).map(function (a) { return { type: 'animation', look: a }; })
+      .concat(bundleUseful ? [{ type: 'bundle' }] : [])
+      .concat(CyroLooks.THEMES.filter(function (t) { return t.product; }).map(function (t) { return { type: 'theme', look: t }; }));
+    looks.forEach(function (x) {
+      var id = x.type === 'bundle' ? 'anim_bundle' : x.look.product, it = C[id];
+      var owned = (it.grants || [id]).every(P.owns);
+      var inUse = x.look && signedIn && CyroLooks.getChoice(x.type) === x.look.id;
+      var card = document.createElement('div'); card.className = 'shop-item';
+      var thumb = document.createElement('button'); thumb.type = 'button'; thumb.className = 'shop-thumb-lg';
+      if (x.type === 'theme') thumb.appendChild(CyroLooks.themeMock(x.look.id, 'small'));
+      else if (x.type === 'animation') thumb.appendChild(CyroLooks.animStage(x.look.id, { small: true, still: true }).el);
+      else { thumb.classList.add('bundle'); thumb.textContent = '🌸 🌌 🎆'; }
+      if (x.look) { thumb.setAttribute('aria-label', 'Preview ' + it.name); thumb.onclick = function () { preview(x.type, x.look.id); }; }
+      else thumb.disabled = true;
+      card.appendChild(thumb);
+      var info = document.createElement('div'); info.className = 'shop-info';
+      info.innerHTML = '<div class="shop-kind"></div><div class="shop-name"></div><div class="shop-blurb"></div>' +
+        '<div class="shop-buy"><div class="shop-price"></div><div class="shop-btns"></div></div>';
+      info.querySelector('.shop-kind').textContent = x.type === 'theme' ? 'App theme' : x.type === 'bundle' ? 'Bundle' : 'Opening animation';
+      info.querySelector('.shop-name').textContent = it.name;
+      info.querySelector('.shop-blurb').textContent = it.blurb;
+      var price = info.querySelector('.shop-price'), cost = P.priceFor(id);
+      if (cost !== it.price) { var st = document.createElement('s'); st.textContent = P.format(it.price); price.append(st); }
+      price.append(P.format(cost));
+      var btns = info.querySelector('.shop-btns');
+      if (x.look) {
+        var pv = document.createElement('button'); pv.type = 'button'; pv.className = 'btn-small ghost'; pv.textContent = 'Preview';
+        pv.onclick = function () { preview(x.type, x.look.id); }; btns.appendChild(pv);
+      }
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn-small';
+      if (inUse) { b.textContent = 'In use'; b.disabled = true; }
+      else if (owned && x.look) { b.textContent = 'Use'; b.onclick = function () { use(x.type, x.look); }; }
+      else if (owned) { b.textContent = 'Owned'; b.disabled = true; }
+      else { b.textContent = 'Buy'; b.onclick = function () { buy(id); }; }
+      b.setAttribute('aria-label', b.textContent + ': ' + it.name);
+      btns.appendChild(b);
+      card.appendChild(info);
+      grid.appendChild(card);
+    });
+  }
+
+  var signedIn = !!CyroAuth.currentUser();
+  function lookName(type) { return type === 'theme' ? 'your app theme' : 'your default opening animation'; }
+  function use(type, look) {
+    CyroLooks.setChoice(type, look.id);
+    toast(look.name + ' is now ' + lookName(type) + '.');
+    render();
+  }
+  function preview(type, id) {
+    var look = type === 'theme' ? CyroLooks.theme(id) : CyroLooks.anim(id);
+    CyroLooks.openPreview({
+      type: type, id: id,
+      extra: signedIn && type === 'animation' ? [{ label: '▶ Watch the full opening in the app', fn: function () { location.href = 'cyro-app.html#preview-' + id; } }] : [],
+      state: function () {
+        return { owned: P.owns(look.product), inUse: signedIn && CyroLooks.getChoice(type) === id,
+                 price: P.format(P.priceFor(look.product)) };
+      },
+      onBuy: function () { return P.checkout(look.product).then(function () { render(); }); },
+      onUse: function () { CyroLooks.setChoice(type, id); render(); }
+    });
+  }
+
+  $('bill-month').addEventListener('click', function () { yearly = false; render(); });
+  $('bill-year').addEventListener('click', function () { yearly = true; render(); });
+  $('buy-plus').addEventListener('click', function () {
+    if (P.isPlus()) { location.href = 'cyro-app.html#plan'; return; }
+    buy(yearly ? 'plus_yearly' : 'plus_monthly');
+  });
+  $('buy-single').addEventListener('click', function () { buy('capsule_single'); });
+
+  var returned = P.handleReturn();
+  if (returned) toast(C[returned].name + ' — payment confirmed (test).');
+  render();
+  window.addEventListener('cyro-purchases', render);
+})();
+</script>
+</body>
+</html>
